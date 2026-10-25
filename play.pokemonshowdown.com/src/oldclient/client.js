@@ -1409,34 +1409,6 @@ function toId() {
 					var teambuilderFormatName = '';
 					if (isTeambuilderFormat) {
 						teambuilderFormatName = name;
-						if (id.slice(0, 3) !== 'gen') {
-							teambuilderFormatName = '[Gen 6] ' + name;
-						}
-						var parenPos = teambuilderFormatName.indexOf('(');
-						if (parenPos > 0 && name.slice(-1) === ')') {
-							// variation of existing tier
-							teambuilderFormatName = $.trim(teambuilderFormatName.slice(0, parenPos));
-						}
-						if (teambuilderFormatName !== name) {
-							teambuilderFormat = toID(teambuilderFormatName);
-							if (teambuilderFormat.startsWith('gen8nd')) teambuilderFormat = 'gen8nationaldex' + teambuilderFormat.slice(6);
-							if (teambuilderFormat.startsWith('gen8natdex')) teambuilderFormat = 'gen8nationaldex' + teambuilderFormat.slice(10);
-							if (BattleFormats[teambuilderFormat]) {
-								BattleFormats[teambuilderFormat].isTeambuilderFormat = true;
-							} else {
-								BattleFormats[teambuilderFormat] = {
-									id: teambuilderFormat,
-									name: teambuilderFormatName,
-									team: team,
-									section: section,
-									column: column,
-									rated: false,
-									isTeambuilderFormat: true,
-									effectType: 'Format'
-								};
-							}
-							isTeambuilderFormat = false;
-						}
 					}
 					if (BattleFormats[id] && BattleFormats[id].isTeambuilderFormat) {
 						isTeambuilderFormat = true;
