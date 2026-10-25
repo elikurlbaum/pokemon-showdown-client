@@ -1149,8 +1149,9 @@ export class BattleLog {
 			formatid = `gen6${formatid}`;
 		}
 		let name = formatid;
-		if (window.BattleFormats && BattleFormats[formatid]) {
-			name = BattleFormats[formatid].name;
+		const format = window.BattleFormats?.[formatid];
+		if (format) {
+			name = format.name;
 		}
 		if (window.NonBattleGames && NonBattleGames[formatid]) {
 			name = NonBattleGames[formatid];
@@ -1158,7 +1159,9 @@ export class BattleLog {
 		if (name.startsWith('gen')) {
 			name = name.replace(/^gen([0-9])/, '[Gen $1] ');
 		}
-		if (name.startsWith(`[Gen ${Dex.gen}] `)) {
+		if (format?.mod === 'champions' && name.startsWith(`[Gen ${Dex.gen} Champions] `)) {
+			name = name.slice(`[Gen ${Dex.gen} Champions] `.length);
+		} else if (name.startsWith(`[Gen ${Dex.gen}] `)) {
 			name = name.slice(`[Gen ${Dex.gen}] `.length);
 		} else if (name.startsWith(`[Gen ${Dex.gen} `)) {
 			name = '[' + name.slice(`[Gen ${Dex.gen} `.length);
