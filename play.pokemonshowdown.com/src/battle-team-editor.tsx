@@ -7,7 +7,7 @@
  */
 
 import preact from "../js/lib/preact";
-import { type Team, Config, PS } from "./client-main";
+import { type Team, PS } from "./client-main";
 import { Dex, type ModdedDex, toID, type ID, PSUtils, TL } from "./battle-dex";
 import { Teams } from './battle-teams';
 import { DexSearch, type SearchRow, type SearchType } from "./battle-dex-search";
@@ -112,44 +112,44 @@ export class TeamEditorState extends PSModel {
 		const set = this.sets[setIndex];
 		if (!set) return '';
 		switch (type) {
-		case 'pokemon':
-			return set.species || '';
-		case 'item':
-			return set.item || '';
-		case 'ability':
-			return set.ability || '';
-		case 'move':
-			return set.moves[typeIndex] || '';
-		case 'nickname':
-			return set.name || '';
-		default:
-			return '';
+			case 'pokemon':
+				return set.species || '';
+			case 'item':
+				return set.item || '';
+			case 'ability':
+				return set.ability || '';
+			case 'move':
+				return set.moves[typeIndex] || '';
+			case 'nickname':
+				return set.name || '';
+			default:
+				return '';
 		}
 	}
 	normalizeField(type: InnerFocusType, value: string): string | null {
 		if (!value.trim()) return '';
 
 		switch (type) {
-		case 'pokemon': {
-			const species = this.dex.species.get(value);
-			return species.exists ? species.name : null;
-		}
-		case 'item': {
-			if (toID(value) === 'noitem') return '';
-			const item = this.dex.items.get(value);
-			return item.exists ? item.name : null;
-		}
-		case 'ability': {
-			if (toID(value) === 'noability') return '';
-			const ability = this.dex.abilities.get(value);
-			return ability.exists ? ability.name : null;
-		}
-		case 'move': {
-			const move = this.dex.moves.get(value);
-			return move.exists ? move.name : null;
-		}
-		default:
-			return value;
+			case 'pokemon': {
+				const species = this.dex.species.get(value);
+				return species.exists ? species.name : null;
+			}
+			case 'item': {
+				if (toID(value) === 'noitem') return '';
+				const item = this.dex.items.get(value);
+				return item.exists ? item.name : null;
+			}
+			case 'ability': {
+				if (toID(value) === 'noability') return '';
+				const ability = this.dex.abilities.get(value);
+				return ability.exists ? ability.name : null;
+			}
+			case 'move': {
+				const move = this.dex.moves.get(value);
+				return move.exists ? move.name : null;
+			}
+			default:
+				return value;
 		}
 	}
 	setSearchType(type: SearchType, i: number, value?: string, typeIndex = -1) {
@@ -164,28 +164,28 @@ export class TeamEditorState extends PSModel {
 			}
 		} else if (value) {
 			switch (type) {
-			case 'pokemon':
-				if (this.dex.species.get(value).exists) {
-					this.originalSpecies = value;
-					this.search.prependResults = [['pokemon', toID(value)]];
-					value = '';
-				}
-				break;
-			case 'item':
-				if (toID(value) === 'noitem') value = '';
-				if (this.dex.items.get(value).exists) {
-					this.search.prependResults = [['item', toID(value)]];
-					value = '';
-				}
-				break;
-			case 'ability':
-				if (toID(value) === 'selectability') value = '';
-				if (toID(value) === 'noability') value = '';
-				if (this.dex.abilities.get(value).exists) {
-					this.search.prependResults = [['ability', toID(value)]];
-					value = '';
-				}
-				break;
+				case 'pokemon':
+					if (this.dex.species.get(value).exists) {
+						this.originalSpecies = value;
+						this.search.prependResults = [['pokemon', toID(value)]];
+						value = '';
+					}
+					break;
+				case 'item':
+					if (toID(value) === 'noitem') value = '';
+					if (this.dex.items.get(value).exists) {
+						this.search.prependResults = [['item', toID(value)]];
+						value = '';
+					}
+					break;
+				case 'ability':
+					if (toID(value) === 'selectability') value = '';
+					if (toID(value) === 'noability') value = '';
+					if (this.dex.abilities.get(value).exists) {
+						this.search.prependResults = [['ability', toID(value)]];
+						value = '';
+					}
+					break;
 			}
 		}
 
@@ -601,40 +601,40 @@ export class TeamEditorState extends PSModel {
 	}
 	getHPIVs(hpType: Dex.TypeName | null) {
 		switch (hpType) {
-		case 'Dark':
-			return ['111111'];
-		case 'Dragon':
-			return ['011111', '101111', '110111'];
-		case 'Ice':
-			return ['010111', '100111', '111110'];
-		case 'Psychic':
-			return ['011110', '101110', '110110'];
-		case 'Electric':
-			return ['010110', '100110', '111011'];
-		case 'Grass':
-			return ['011011', '101011', '110011'];
-		case 'Water':
-			return ['100011', '111010'];
-		case 'Fire':
-			return ['101010', '110010'];
-		case 'Steel':
-			return ['100010', '111101'];
-		case 'Ghost':
-			return ['101101', '110101'];
-		case 'Bug':
-			return ['100101', '111100', '101100'];
-		case 'Rock':
-			return ['001100', '110100', '100100'];
-		case 'Ground':
-			return ['000100', '111001', '101001'];
-		case 'Poison':
-			return ['001001', '110001', '100001'];
-		case 'Flying':
-			return ['000001', '111000', '101000'];
-		case 'Fighting':
-			return ['001000', '110000', '100000'];
-		default:
-			return null;
+			case 'Dark':
+				return ['111111'];
+			case 'Dragon':
+				return ['011111', '101111', '110111'];
+			case 'Ice':
+				return ['010111', '100111', '111110'];
+			case 'Psychic':
+				return ['011110', '101110', '110110'];
+			case 'Electric':
+				return ['010110', '100110', '111011'];
+			case 'Grass':
+				return ['011011', '101011', '110011'];
+			case 'Water':
+				return ['100011', '111010'];
+			case 'Fire':
+				return ['101010', '110010'];
+			case 'Steel':
+				return ['100010', '111101'];
+			case 'Ghost':
+				return ['101101', '110101'];
+			case 'Bug':
+				return ['100101', '111100', '101100'];
+			case 'Rock':
+				return ['001100', '110100', '100100'];
+			case 'Ground':
+				return ['000100', '111001', '101001'];
+			case 'Poison':
+				return ['001001', '110001', '100001'];
+			case 'Flying':
+				return ['000001', '111000', '101000'];
+			case 'Fighting':
+				return ['001000', '110000', '100000'];
+			default:
+				return null;
 		}
 	}
 	getStat(stat: StatName, set: Dex.PokemonSet, ivOverride: number, evOverride?: number, natureOverride?: number) {
@@ -795,7 +795,7 @@ export class TeamEditorState extends PSModel {
 		}
 		if (!(formatid in this._sampleSetPromises)) {
 			this._sampleSetPromises[formatid] = Net(
-				`https://${Config.routes.client}/data/sets/${formatid}.json`
+				new URL(`data/sets/${formatid}.json`, document.baseURI).href
 			).get().then(json => {
 				const data = JSON.parse(json);
 				TeamEditorState.sampleSets[formatid] = data;
@@ -893,7 +893,7 @@ export class TeamEditorState extends PSModel {
 			<small>
 				<PSIcon pokemon={set} /> {set.name || set.species}
 				{set.ability && ` [${set.ability}]`}{set.item && ` @ ${set.item}`}
-				{} - {set.moves.join(' / ') || '(No moves)'}
+				{ } - {set.moves.join(' / ') || '(No moves)'}
 			</small>
 		</div>;
 		const renderTeam = (team: Team, sets: Dex.PokemonSet[]) => <div class="set"><small>
@@ -1205,76 +1205,76 @@ class TeamTextbox extends preact.Component<{
 	keyDown = (ev: KeyboardEvent) => {
 		const editor = this.editor;
 		switch (ev.keyCode) {
-		case 27: // escape
-		case 8: // backspace
-			if (this.innerFocus) {
-				const atStart = (this.innerFocus.range[0] === this.textbox.selectionStart &&
-					this.innerFocus.range[0] === this.textbox.selectionEnd);
-				if (ev.keyCode === 27 || atStart) {
-					if (editor.search.removeFilter()) {
-						editor.setSearchValue(this.getInnerFocusValue());
-						this.resetScroll();
-						this.forceUpdate();
-						ev.stopImmediatePropagation();
-						ev.preventDefault();
-					} else if (this.closeMenu()) {
-						ev.stopImmediatePropagation();
-						ev.preventDefault();
+			case 27: // escape
+			case 8: // backspace
+				if (this.innerFocus) {
+					const atStart = (this.innerFocus.range[0] === this.textbox.selectionStart &&
+						this.innerFocus.range[0] === this.textbox.selectionEnd);
+					if (ev.keyCode === 27 || atStart) {
+						if (editor.search.removeFilter()) {
+							editor.setSearchValue(this.getInnerFocusValue());
+							this.resetScroll();
+							this.forceUpdate();
+							ev.stopImmediatePropagation();
+							ev.preventDefault();
+						} else if (this.closeMenu()) {
+							ev.stopImmediatePropagation();
+							ev.preventDefault();
+						}
 					}
 				}
-			}
-			break;
-		case 38: // up
-			if (this.innerFocus) {
-				editor.search.moveSelection(-1);
-				ev.preventDefault();
-			}
-			break;
-		case 40: // down
-			if (this.innerFocus) {
-				editor.search.moveSelection(1);
-				ev.preventDefault();
-			}
-			break;
-		case 9: // tab
-		case 13: // enter
-			if (ev.keyCode === 13 && ev.shiftKey) return;
-			if (ev.altKey || ev.metaKey) return;
-			if (!this.innerFocus) {
-				if (this.maybeReplaceLine()) {
-					// do nothing else
-				} else if (
-					this.textbox.selectionStart === this.textbox.value.length &&
-					(this.textbox.value.endsWith('\n\n') || !this.textbox.value)
-				) {
-					this.addPokemon();
-				} else if (!this.openInnerFocus()) {
+				break;
+			case 38: // up
+				if (this.innerFocus) {
+					editor.search.moveSelection(-1);
+					ev.preventDefault();
+				}
+				break;
+			case 40: // down
+				if (this.innerFocus) {
+					editor.search.moveSelection(1);
+					ev.preventDefault();
+				}
+				break;
+			case 9: // tab
+			case 13: // enter
+				if (ev.keyCode === 13 && ev.shiftKey) return;
+				if (ev.altKey || ev.metaKey) return;
+				if (!this.innerFocus) {
+					if (this.maybeReplaceLine()) {
+						// do nothing else
+					} else if (
+						this.textbox.selectionStart === this.textbox.value.length &&
+						(this.textbox.value.endsWith('\n\n') || !this.textbox.value)
+					) {
+						this.addPokemon();
+					} else if (!this.openInnerFocus()) {
+						break;
+					}
+					ev.stopImmediatePropagation();
+					ev.preventDefault();
+				} else {
+					const result = editor.search.selectResult();
+					if (result !== null) {
+						const [name, moveSlot] = editor.search.getResultName(result).split('|');
+						this.selectResult(this.innerFocus.type, name, moveSlot);
+					} else {
+						this.replaceNoFocus('', this.innerFocus.range[0], this.innerFocus.range[1]);
+						editor.setSearchValue('');
+						this.forceUpdate();
+					}
+					this.resetScroll();
+					ev.stopImmediatePropagation();
+					ev.preventDefault();
+				}
+				break;
+			case 80: // p
+				if (ev.metaKey) {
+					window.PS?.alert(editor.export());
+					ev.stopImmediatePropagation();
+					ev.preventDefault();
 					break;
 				}
-				ev.stopImmediatePropagation();
-				ev.preventDefault();
-			} else {
-				const result = editor.search.selectResult();
-				if (result !== null) {
-					const [name, moveSlot] = editor.search.getResultName(result).split('|');
-					this.selectResult(this.innerFocus.type, name, moveSlot);
-				} else {
-					this.replaceNoFocus('', this.innerFocus.range[0], this.innerFocus.range[1]);
-					editor.setSearchValue('');
-					this.forceUpdate();
-				}
-				this.resetScroll();
-				ev.stopImmediatePropagation();
-				ev.preventDefault();
-			}
-			break;
-		case 80: // p
-			if (ev.metaKey) {
-				window.PS?.alert(editor.export());
-				ev.stopImmediatePropagation();
-				ev.preventDefault();
-				break;
-			}
 		}
 	};
 	maybeReplaceLine = () => {
@@ -1588,64 +1588,64 @@ class TeamTextbox extends preact.Component<{
 		}
 
 		switch (selection.type) {
-		case 'pokemon': {
-			// let atIndex = lcLine.lastIndexOf('@');
-			// if (atIndex >= 0) {
-			// 	if (lcLine.charAt(atIndex - 1) === ' ') atIndex--;
-			// 	lcLine = lcLine.slice(0, atIndex);
-			// 	end = start + atIndex;
-			// }
+			case 'pokemon': {
+				// let atIndex = lcLine.lastIndexOf('@');
+				// if (atIndex >= 0) {
+				// 	if (lcLine.charAt(atIndex - 1) === ' ') atIndex--;
+				// 	lcLine = lcLine.slice(0, atIndex);
+				// 	end = start + atIndex;
+				// }
 
-			if (lcLine.endsWith(' ')) {
-				lcLine = lcLine.slice(0, -1);
-				end--;
-			}
-
-			if (lcLine.endsWith(' (m)') || lcLine.endsWith(' (f)')) {
-				lcLine = lcLine.slice(0, -4);
-				end -= 4;
-			}
-
-			if (lcLine.endsWith(')')) {
-				const parenIndex = lcLine.lastIndexOf(' (');
-				if (parenIndex >= 0) {
-					start = start + parenIndex + 2;
-					end--;
-				}
-			}
-
-			return [start, end];
-		}
-		case 'item': {
-			// let atIndex = lcLine.lastIndexOf('@');
-			// if (atIndex < 0) return null;
-
-			// if (lcLine.charAt(atIndex + 1) === ' ') atIndex++;
-			// return { start: start + atIndex + 1, end };
-			if (lcLine.startsWith(' ')) start++;
-			return [start, end];
-		}
-		case 'ability': {
-			if (lcLine.startsWith('[')) {
-				start++;
 				if (lcLine.endsWith(' ')) {
-					end--;
 					lcLine = lcLine.slice(0, -1);
-				}
-				if (lcLine.endsWith(']')) {
 					end--;
 				}
+
+				if (lcLine.endsWith(' (m)') || lcLine.endsWith(' (f)')) {
+					lcLine = lcLine.slice(0, -4);
+					end -= 4;
+				}
+
+				if (lcLine.endsWith(')')) {
+					const parenIndex = lcLine.lastIndexOf(' (');
+					if (parenIndex >= 0) {
+						start = start + parenIndex + 2;
+						end--;
+					}
+				}
+
 				return [start, end];
 			}
-			if (!lcLine.startsWith('ability:')) return null;
-			start += lcLine.startsWith('ability: ') ? 9 : 8;
-			return [start, end];
-		}
-		case 'move': {
-			if (!lcLine.startsWith('-')) return null;
-			start += lcLine.startsWith('- ') ? 2 : 1;
-			return [start, end];
-		}
+			case 'item': {
+				// let atIndex = lcLine.lastIndexOf('@');
+				// if (atIndex < 0) return null;
+
+				// if (lcLine.charAt(atIndex + 1) === ' ') atIndex++;
+				// return { start: start + atIndex + 1, end };
+				if (lcLine.startsWith(' ')) start++;
+				return [start, end];
+			}
+			case 'ability': {
+				if (lcLine.startsWith('[')) {
+					start++;
+					if (lcLine.endsWith(' ')) {
+						end--;
+						lcLine = lcLine.slice(0, -1);
+					}
+					if (lcLine.endsWith(']')) {
+						end--;
+					}
+					return [start, end];
+				}
+				if (!lcLine.startsWith('ability:')) return null;
+				start += lcLine.startsWith('ability: ') ? 9 : 8;
+				return [start, end];
+			}
+			case 'move': {
+				if (!lcLine.startsWith('-')) return null;
+				start += lcLine.startsWith('- ') ? 2 : 1;
+				return [start, end];
+			}
 		}
 		return [start, end];
 	}
@@ -1660,22 +1660,22 @@ class TeamTextbox extends preact.Component<{
 		}
 
 		switch (type) {
-		case 'pokemon': {
-			const set = this.editor.sets[focus.setIndex] ||= {
-				species: '',
-				moves: [],
-			};
-			this.editor.changeSpecies(set, name);
-			this.replaceSet(focus.setIndex);
-			this.updateText(false, true);
-			break;
-		}
-		case 'ability': {
-			this.editor.sets[focus.setIndex].ability = name;
-			this.replaceSet(focus.setIndex);
-			this.updateText(false, true);
-			break;
-		}
+			case 'pokemon': {
+				const set = this.editor.sets[focus.setIndex] ||= {
+					species: '',
+					moves: [],
+				};
+				this.editor.changeSpecies(set, name);
+				this.replaceSet(focus.setIndex);
+				this.updateText(false, true);
+				break;
+			}
+			case 'ability': {
+				this.editor.sets[focus.setIndex].ability = name;
+				this.replaceSet(focus.setIndex);
+				this.updateText(false, true);
+				break;
+			}
 		}
 	}
 	getSetRange(index: number) {
@@ -2276,7 +2276,7 @@ class TeamEditorForm extends preact.Component<{
 		) : clipboard ? <p>
 			<button class="button notifying" onClick={this.pasteSet} value={i}>
 				<i class="fa fa-clipboard" aria-hidden></i> {TL`[Paste copy here]`}
-			</button> {}
+			</button> { }
 			{!willNotMove(i) && <button class="button notifying" onClick={this.moveSet} value={i} disabled={clipboard.readonly}>
 				<i class="fa fa-arrow-right" aria-hidden></i> {TL`[Move here]`}
 			</button>}
@@ -2379,10 +2379,10 @@ class TeamEditorForm extends preact.Component<{
 				(focus.type === 'details' || focus.type === 'stats' || focus.type === 'import') && this.pendingFocusButton ?
 					`button[name="${focus.type}"][value="${focusValue}"]` :
 					focus.type === 'details' ? `div.set-details-form input:not([name=nickname]), div.set-details-form select` :
-					focus.type === 'stats' ? `div.set-stats-form input` :
-					focus.type === 'import' ? `div.set-import-form textarea` :
-					focus.type === 'move' && focus.typeIndex === -1 ? `input[name=value]` :
-					`input.set-field[data-focus="${focusValue}"]`
+						focus.type === 'stats' ? `div.set-stats-form input` :
+							focus.type === 'import' ? `div.set-import-form textarea` :
+								focus.type === 'move' && focus.typeIndex === -1 ? `input[name=value]` :
+									`input.set-field[data-focus="${focusValue}"]`
 			);
 			if (input) {
 				if (
@@ -2459,23 +2459,23 @@ class TeamEditorForm extends preact.Component<{
 			const set = editor.sets[focus.setIndex];
 			if (!set) return true;
 			switch (focus.type) {
-			case 'item':
-				if (canonical) set.item = canonical;
-				else delete set.item;
-				target.value = canonical;
-				break;
-			case 'ability':
-				if (canonical) set.ability = canonical;
-				else delete set.ability;
-				target.value = canonical;
-				break;
-			case 'move':
-				if (focus.typeIndex >= set.moves.length && !canonical) return true;
-				while (set.moves.length <= focus.typeIndex) set.moves.push('');
-				set.moves[focus.typeIndex] = canonical;
-				if (canonical.startsWith('Hidden Power ')) set.hpType = canonical.slice(13);
-				target.value = canonical;
-				break;
+				case 'item':
+					if (canonical) set.item = canonical;
+					else delete set.item;
+					target.value = canonical;
+					break;
+				case 'ability':
+					if (canonical) set.ability = canonical;
+					else delete set.ability;
+					target.value = canonical;
+					break;
+				case 'move':
+					if (focus.typeIndex >= set.moves.length && !canonical) return true;
+					while (set.moves.length <= focus.typeIndex) set.moves.push('');
+					set.moves[focus.typeIndex] = canonical;
+					if (canonical.startsWith('Hidden Power ')) set.hpType = canonical.slice(13);
+					target.value = canonical;
+					break;
 			}
 		}
 
@@ -2545,88 +2545,88 @@ class TeamEditorForm extends preact.Component<{
 		const { editor } = this.props;
 		const input = ev.currentTarget as HTMLInputElement;
 		switch (ev.keyCode) {
-		case 8: // backspace
-			if (input.selectionStart === 0 && input.selectionEnd === 0) {
-				if (!editor.search.removeFilter() && inSearchBox && !input.value) {
-					if (this.focusFocusedSetField()) ev.preventDefault();
-					break;
+			case 8: // backspace
+				if (input.selectionStart === 0 && input.selectionEnd === 0) {
+					if (!editor.search.removeFilter() && inSearchBox && !input.value) {
+						if (this.focusFocusedSetField()) ev.preventDefault();
+						break;
+					}
+					editor.setSearchValue(input.value);
+					this.resetScroll();
+					this.forceUpdate();
 				}
-				editor.setSearchValue(input.value);
-				this.resetScroll();
-				this.forceUpdate();
-			}
-			break;
-		case 27: // escape
-			if (inSearchBox) {
-				input.value = '';
-				this.clearSearchFilters();
-				editor.setSearchValue('');
-				this.resetScroll();
-				if (!this.focusFocusedSetField()) break;
-				this.forceUpdate();
-				ev.preventDefault();
-				ev.stopImmediatePropagation();
-			}
-			break;
-		case 38: // up
-			editor.search.moveSelection(-1);
-			ev.preventDefault();
-			break;
-		case 40: // down
-			editor.search.moveSelection(1);
-			ev.preventDefault();
-			break;
-		case 37: // left
-		case 39: // right
-			ev.stopImmediatePropagation();
-			break;
-		case 13: // enter
-		case 9: { // tab
-			if (ev.keyCode === 9 && ev.shiftKey) {
-				this.commitField(input, true, true);
-				this.tryDeleteEmptyMoveSlot(input);
-				ev.preventDefault();
-				return;
-			}
-			const result = editor.search.selectResult();
-			const value = result && editor.search.getResultName(result);
-			if (value === '' && input.value) {
-				// value not found
-				this.commitField(input, true);
-			} else if (value !== null) {
-				// selected a value
-				const [name, moveSlot] = value.split('|');
-				if (editor.innerFocus?.type === 'move' && editor.innerFocus.typeIndex === -1) {
-					this.setMoveResult(name, moveSlot);
-				} else {
-					this.setFocusedValue(name, ev.shiftKey);
-				}
-				this.tryDeleteEmptyMoveSlot(input);
-				if (inSearchBox) input.value = '';
-			} else {
-				// added a filter
+				break;
+			case 27: // escape
 				if (inSearchBox) {
 					input.value = '';
-				} else {
-					// restore focused input
-					const focus = editor.parseFocus(input.getAttribute('data-focus'));
-					if (focus) input.value = editor.getField(focus);
-					input.classList.remove('incomplete');
-
-					// clear and focus search box
-					const searchBox = this.base!.querySelector<HTMLInputElement>('input[name=value]');
-					if (searchBox) {
-						searchBox.value = '';
-						searchBox.focus();
-					}
+					this.clearSearchFilters();
+					editor.setSearchValue('');
+					this.resetScroll();
+					if (!this.focusFocusedSetField()) break;
+					this.forceUpdate();
+					ev.preventDefault();
+					ev.stopImmediatePropagation();
 				}
-				editor.setSearchValue('');
-				this.resetScroll();
-				this.forceUpdate();
+				break;
+			case 38: // up
+				editor.search.moveSelection(-1);
+				ev.preventDefault();
+				break;
+			case 40: // down
+				editor.search.moveSelection(1);
+				ev.preventDefault();
+				break;
+			case 37: // left
+			case 39: // right
+				ev.stopImmediatePropagation();
+				break;
+			case 13: // enter
+			case 9: { // tab
+				if (ev.keyCode === 9 && ev.shiftKey) {
+					this.commitField(input, true, true);
+					this.tryDeleteEmptyMoveSlot(input);
+					ev.preventDefault();
+					return;
+				}
+				const result = editor.search.selectResult();
+				const value = result && editor.search.getResultName(result);
+				if (value === '' && input.value) {
+					// value not found
+					this.commitField(input, true);
+				} else if (value !== null) {
+					// selected a value
+					const [name, moveSlot] = value.split('|');
+					if (editor.innerFocus?.type === 'move' && editor.innerFocus.typeIndex === -1) {
+						this.setMoveResult(name, moveSlot);
+					} else {
+						this.setFocusedValue(name, ev.shiftKey);
+					}
+					this.tryDeleteEmptyMoveSlot(input);
+					if (inSearchBox) input.value = '';
+				} else {
+					// added a filter
+					if (inSearchBox) {
+						input.value = '';
+					} else {
+						// restore focused input
+						const focus = editor.parseFocus(input.getAttribute('data-focus'));
+						if (focus) input.value = editor.getField(focus);
+						input.classList.remove('incomplete');
+
+						// clear and focus search box
+						const searchBox = this.base!.querySelector<HTMLInputElement>('input[name=value]');
+						if (searchBox) {
+							searchBox.value = '';
+							searchBox.focus();
+						}
+					}
+					editor.setSearchValue('');
+					this.resetScroll();
+					this.forceUpdate();
+				}
+				ev.preventDefault();
+				break;
 			}
-			ev.preventDefault();
-			break;
-		}
 		}
 	}
 	tryDeleteEmptyMoveSlot(input: HTMLInputElement) {
@@ -2915,7 +2915,7 @@ class TeamEditorForm extends preact.Component<{
 						<button onClick={this.undeleteSet} class="option"><i class="fa fa-undo" aria-hidden></i> {TL`[Undo delete]`}</button>
 					) : (
 						<button class="option" style="visibility:hidden"><i class="fa fa-trash" aria-hidden></i> {TL`[Delete]`}</button>
-					)} {}
+					)} { }
 					<button
 						class="option" name="import" onClick={this.clickPanelButton}
 						value={`set-${i}-import`}
@@ -2927,7 +2927,7 @@ class TeamEditorForm extends preact.Component<{
 					<tr>
 						<td rowSpan={2} class="set-pokemon"><div class="border-collapse">
 							<span class="sprite-inner">
-								<strong class="label">{TL`Pokémon`}</strong> {}
+								<strong class="label">{TL`Pokémon`}</strong> { }
 								{this.renderInput(i, 'pokemon', '')}
 							</span>
 						</div></td>
@@ -2953,17 +2953,17 @@ class TeamEditorForm extends preact.Component<{
 				<button class="option" onClick={this.copySet} value={i}>
 					<i class="fa fa-copy" aria-hidden></i> {
 						isCur ? TL`[Deselect]` :
-						TeamEditorState.clipboard ? TL`[Add to clipboard]` :
-						editor.readonly ? TL`[Copy]` :
-						TL`[Copy/Move]`
+							TeamEditorState.clipboard ? TL`[Add to clipboard]` :
+								editor.readonly ? TL`[Copy]` :
+									TL`[Copy/Move]`
 					}
-				</button> {}
+				</button> { }
 				{!(TeamEditorState.clipboard || editor.readonly) && <button
 					class="option" name="import" onClick={this.clickPanelButton}
 					value={`set-${i}-import`}
 				>
 					<i class="fa fa-upload" aria-hidden></i> {TL`[Import/Export]`}
-				</button>} {}
+				</button>} { }
 				{!(TeamEditorState.clipboard || editor.readonly) && <button
 					class="option" name="delete" onClick={this.deleteSet} value={i}
 				>
@@ -2975,39 +2975,39 @@ class TeamEditorForm extends preact.Component<{
 					<td rowSpan={2} class="set-pokemon"><div class="border-collapse">
 						<span class="sprite-inner">
 							<label class="label">
-								<span>{TL`Pokémon`}</span> {}
+								<span>{TL`Pokémon`}</span> { }
 								{this.renderInput(i, 'pokemon', set.species)}
 							</label>
 						</span>
 					</div></td>
 					<td colSpan={2} class="set-details"><div class="border-collapse">
 						<label class="label">
-							{TL`Details`} {}
+							{TL`Details`} { }
 							<button
 								class={`textbox${this.cur('details', i)}`} onClick={this.clickPanelButton}
 								onKeyDown={this.keyDownPanelButton} name="details"
 								value={`set-${i}-details`}
 							>
 								<span class="detailcell">
-									<label>{TL`Level`}</label> {}
+									<label>{TL`Level`}</label> { }
 									{set.level || editor.format.defaultLevel}
 								</span>
 								{!!(set.shiny || editor.gen >= 2) && <span class="detailcell">
-									<label>{TL`Shiny`}</label> {}
+									<label>{TL`Shiny`}</label> { }
 									{set.shiny ? <img
 										src={`${Dex.resourcePrefix}sprites/misc/shiny.png`} width={18} height={18} alt="Yes" style="margin-top: -2px"
 									/> : '\u2014'}
 								</span>}
 								{editor.gen === 9 && !editor.format.isChampions && <span class="detailcell">
-									<label>{TL`Tera`}</label> {}
+									<label>{TL`Tera`}</label> { }
 									<PSIcon type={set.teraType || species.requiredTeraType || species.types[0]} new={!editor.narrow} tera />
 								</span>}
 								{editor.hpTypeMatters(set) && <span class="detailcell">
-									<label>{TL`H.P.`}</label> {}
+									<label>{TL`H.P.`}</label> { }
 									<PSIcon type={editor.getHPType(set)} new={!editor.narrow} />
 								</span>}
 								{set.gender && set.gender !== 'N' && <span class="detailcell">
-									<label>{TL`Gender`}</label> {}
+									<label>{TL`Gender`}</label> { }
 									<PSIcon gender={set.gender} />
 								</span>}
 							</button>
@@ -3021,14 +3021,14 @@ class TeamEditorForm extends preact.Component<{
 							{TL`Moves`} <button
 								class={`button ${this.cur('move', i)}`} onClick={this.setFocus} value={`set-${i}-move`}
 							>+</button>
-						</label> {}
+						</label> { }
 						{[...set.moves, ...['', '', '', ''].slice(set.moves.length)].map((move, moveIndex) => (
 							<div class="moverow">{this.renderInput(i, 'move', move, moveIndex)}</div>
 						))}
 					</div></td>
 					<td rowSpan={2} class="set-stats">
 						<label class="label">
-							{TL`Stats`} {}
+							{TL`Stats`} { }
 							<button
 								class={`textbox${this.cur('stats', i)}`} onClick={this.clickPanelButton}
 								onKeyDown={this.keyDownPanelButton} name="stats"
@@ -3042,7 +3042,7 @@ class TeamEditorForm extends preact.Component<{
 				<tr>
 					<td class="set-ability"><div class="border-collapse">
 						{editor.showAbility(set) && <label class="label">
-							{TL`Ability`} {}
+							{TL`Ability`} { }
 							{this.renderInput(
 								i, 'ability', set.ability, -1,
 								editor.gen <= 2 ? TL`(no ability)` : TL`(choose ability)`
@@ -3053,7 +3053,7 @@ class TeamEditorForm extends preact.Component<{
 						{editor.showItem(set) && <>
 							{set.item && <PSIcon item={set.item} />}
 							<label class="label">
-								{TL`Item`} {}
+								{TL`Item`} { }
 								{this.renderInput(i, 'item', set.item, -1, TL`(no item)`)}
 							</label>
 						</>}
@@ -3089,7 +3089,7 @@ function SetSourceButtons(props: {
 						{sampleSets.map(setName => <>
 							<button class="button" onClick={() => props.onLoadSampleSet(setName)}>
 								{setName}
-							</button> {}
+							</button> { }
 						</>)}
 					</div>
 				) : (
@@ -3105,7 +3105,7 @@ function SetSourceButtons(props: {
 						{Object.keys(userSets).map(setName => <>
 							<button class="button" onClick={() => props.onLoadUserSet(setName)}>
 								{setName}
-							</button> {}
+							</button> { }
 						</>)}
 					</div>
 				) : (
@@ -3122,10 +3122,10 @@ class SetImportForm extends preact.Component<{
 	setIndex: number,
 	onChange: () => void,
 }, {
-		error: string,
-		copied: boolean,
-		dirty: boolean,
-	}> {
+	error: string,
+	copied: boolean,
+	dirty: boolean,
+}> {
 	override state = {
 		error: '',
 		copied: false,
@@ -3228,9 +3228,9 @@ class SetImportForm extends preact.Component<{
 			<div class="pad">
 				<p>
 					<button class={`button${this.state.copied ? ' cur' : ''}`} onClick={this.copyText}>
-						<i class={`fa fa-${this.state.copied ? 'check' : 'copy'}`} aria-hidden></i> {}
+						<i class={`fa fa-${this.state.copied ? 'check' : 'copy'}`} aria-hidden></i> { }
 						{this.state.copied ? TL`Copied!` : TL`[Copy]`}
-					</button> {}
+					</button> { }
 					{this.state.dirty && <button
 						class="button" onClick={this.revertTextToRevertPoint} disabled={editor.readonly}
 					>
@@ -3273,10 +3273,10 @@ class StatForm extends preact.Component<{
 			const statName = editor.gen === 1 && statID === 'spa' ? TL.statShort.spc : TL.statShort[statID];
 			if (evs && !ev && !set.evs && statID === 'hp') ev = TL`EVs`;
 			return <span class="statrow">
-				<em>{statName}</em> {}
+				<em>{statName}</em> { }
 				<span class="statgraph">
 					<span style={`width:${width}px;background:hsl(${hue},40%,75%);border-color:hsl(${hue},40%,45%)`}></span>
-				</span> {}
+				</span> { }
 				{!evs && <strong>{stat}</strong>}
 				{evs && <strong>{ev || ''}</strong>}
 				{evs && (BattleNatures[set.nature!]?.plus === statID ? (
@@ -3356,32 +3356,32 @@ class StatForm extends preact.Component<{
 			smogdexid = 'meowstic-m';
 		} else if (species.forme) {
 			switch (species.baseSpecies) {
-			case 'Alcremie':
-			case 'Basculin':
-			case 'Burmy':
-			case 'Castform':
-			case 'Cherrim':
-			case 'Deerling':
-			case 'Flabebe':
-			case 'Floette':
-			case 'Florges':
-			case 'Furfrou':
-			case 'Gastrodon':
-			case 'Genesect':
-			case 'Keldeo':
-			case 'Mimikyu':
-			case 'Minior':
-			case 'Pikachu':
-			case 'Polteageist':
-			case 'Sawsbuck':
-			case 'Shellos':
-			case 'Sinistea':
-			case 'Tatsugiri':
-			case 'Vivillon':
-				break;
-			default:
-				smogdexid += '-' + toID(species.forme);
-				break;
+				case 'Alcremie':
+				case 'Basculin':
+				case 'Burmy':
+				case 'Castform':
+				case 'Cherrim':
+				case 'Deerling':
+				case 'Flabebe':
+				case 'Floette':
+				case 'Florges':
+				case 'Furfrou':
+				case 'Gastrodon':
+				case 'Genesect':
+				case 'Keldeo':
+				case 'Mimikyu':
+				case 'Minior':
+				case 'Pikachu':
+				case 'Polteageist':
+				case 'Sawsbuck':
+				case 'Shellos':
+				case 'Sinistea':
+				case 'Tatsugiri':
+				case 'Vivillon':
+					break;
+				default:
+					smogdexid += '-' + toID(species.forme);
+					break;
 			}
 		}
 
@@ -3462,7 +3462,7 @@ class StatForm extends preact.Component<{
 			{role === '?' ? (
 				TL`(Please choose 4 moves to get a guessed spread)`
 			) : (
-				<button name="setStatFormGuesses" class="button" onClick={this.handleGuess}>{role}: {}
+				<button name="setStatFormGuesses" class="button" onClick={this.handleGuess}>{role}: { }
 					{
 						Dex.statNames.map(statID => guessedEVs[statID] ? `${guessedEVs[statID]} ${TL.statShort[statID]}` : null)
 							.filter(Boolean).join(' / ')
@@ -3968,7 +3968,7 @@ class DetailsForm extends preact.Component<{
 	renderGender(gender: Dex.GenderName) {
 		if (gender === 'N') return TL.gender[gender] || gender;
 		return <>
-			<PSIcon gender={gender} /> {}
+			<PSIcon gender={gender} /> { }
 			{TL.gender[gender] || gender}
 		</>;
 	}
@@ -4037,7 +4037,7 @@ class DetailsForm extends preact.Component<{
 							name="dynamaxlevel" value={set.dynamaxLevel ?? ''} placeholder="10"
 							type="number" inputMode="numeric" min="0" max="10" step="1" class="textbox inputform numform default-placeholder"
 							onInput={this.changeDynamaxLevel} onChange={this.changeDynamaxLevel}
-						/></label> {}
+						/></label> { }
 						{species.canGigantamax ? (
 							<label class="checkbox inline"><input
 								type="checkbox" name="gigantamax" value="true" checked={!!set.gigantamax}
@@ -4063,7 +4063,7 @@ class DetailsForm extends preact.Component<{
 				</p>}
 				{editor.gen === 9 && !editor.format.isChampions && <p>
 					<label class="label" title={TL`Tera Type`}>
-						{TL.label(TL`Tera Type`)}{}
+						{TL.label(TL`Tera Type`)}{ }
 						{species.requiredTeraType && editor.format.formeLegality === 'normal' ? (
 							<button name="teratype" class="button cur" disabled>
 								<PSIcon type={species.requiredTeraType} new tera />
