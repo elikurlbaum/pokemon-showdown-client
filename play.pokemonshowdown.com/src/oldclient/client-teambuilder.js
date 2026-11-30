@@ -1571,6 +1571,7 @@
 		save: function () {
 			this.saveFlag = true;
 			if (this.curTeam) {
+				if (this.curSetList) this.curTeam.team = Storage.packTeam(this.curSetList);
 				Storage.saveTeam(this.curTeam);
 			} else {
 				Storage.saveTeams();
