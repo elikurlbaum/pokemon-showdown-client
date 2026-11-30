@@ -938,7 +938,8 @@ abstract class BattleTypedSearch<T extends SearchType> {
 		if (lsetSpecies.id === 'sinisteaantique') return 'sinistea' as ID;
 		if (lsetSpecies.id === 'tatsugiristretchy') return 'tatsugiri' as ID;
 
-		const next = lsetSpecies.battleOnly || lsetSpecies.changesFrom || lsetSpecies.prevo;
+		const next = lsetSpecies.battleOnly || lsetSpecies.changesFrom ||
+			(this.formatType?.includes('champions') ? '' : lsetSpecies.prevo);
 		if (next) return toID(next);
 
 		if (checkingMoves && !lsetSpecies.prevo && lsetSpecies.baseSpecies &&
@@ -1922,7 +1923,10 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
 					) {
 						continue;
 					}
-					if (!this.formatType?.includes('natdex') && move.isNonstandard === "Past") {
+					if (
+						!this.formatType?.includes('natdex') && this.formatType !== 'champions' &&
+						move.isNonstandard === "Past"
+					) {
 						continue;
 					}
 					if (
