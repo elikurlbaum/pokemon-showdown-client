@@ -3,13 +3,7 @@ function Storage() {}
 Storage.parentTeamsRequestType = 'pslab-showdown-teams-request';
 Storage.parentTeamsResponseType = 'pslab-showdown-teams-response';
 Storage.parentTeamsUpdateType = 'pslab-showdown-teams-update';
-Storage.parentTeamsAckType = 'pslab-showdown-teams-ack';
 Storage.parentMessageListenerInstalled = false;
-Storage.parentTeamsSyncCounter = 0;
-Storage.pendingParentTeamsSyncId = null;
-Storage.pendingParentTeamsPacked = '';
-Storage.pendingParentTeamsTimer = null;
-Storage.parentTeamsRetryDelay = 500;
 
 Storage.initialize = function () {
 	if (!Storage.parentMessageListenerInstalled && window.addEventListener) {
@@ -37,46 +31,18 @@ Storage.requestParentTeams = function () {
 
 Storage.pushParentTeams = function (packedTeams) {
 	if (!window.parent || window.parent === window) return;
-	if (Storage.pendingParentTeamsTimer !== null) {
-		globalThis.clearTimeout(Storage.pendingParentTeamsTimer);
-	}
-	Storage.pendingParentTeamsSyncId = Date.now() + '-' + (++Storage.parentTeamsSyncCounter);
-	Storage.pendingParentTeamsPacked = packedTeams || '';
-	Storage.parentTeamsRetryDelay = 500;
-	Storage.sendParentTeamsUpdate();
-};
-
-Storage.sendParentTeamsUpdate = function () {
-	var syncId = Storage.pendingParentTeamsSyncId;
-	if (!syncId || !window.parent || window.parent === window) return;
 	try {
 		window.parent.postMessage({
 			type: Storage.parentTeamsUpdateType,
-			packedTeams: Storage.pendingParentTeamsPacked,
-			syncId: syncId,
+			packedTeams: packedTeams || '',
 		}, '*');
 	} catch (e) {}
-	Storage.pendingParentTeamsTimer = globalThis.setTimeout(function () {
-		if (Storage.pendingParentTeamsSyncId !== syncId) return;
-		Storage.parentTeamsRetryDelay = Math.min(Storage.parentTeamsRetryDelay * 2, 30000);
-		Storage.sendParentTeamsUpdate();
-	}, Storage.parentTeamsRetryDelay);
 };
 
 Storage.onParentMessage = function (e) {
 	if (!e || e.source !== window.parent) return;
 	var data = e.data;
 	if (!data || typeof data !== 'object') return;
-	if (data.type === Storage.parentTeamsAckType) {
-		if (data.syncId !== Storage.pendingParentTeamsSyncId) return;
-		if (Storage.pendingParentTeamsTimer !== null) {
-			globalThis.clearTimeout(Storage.pendingParentTeamsTimer);
-		}
-		Storage.pendingParentTeamsTimer = null;
-		Storage.pendingParentTeamsSyncId = null;
-		Storage.parentTeamsRetryDelay = 500;
-		return;
-	}
 	if (data.type !== Storage.parentTeamsResponseType) return;
 	if (typeof data.packedTeams !== 'string') return;
 

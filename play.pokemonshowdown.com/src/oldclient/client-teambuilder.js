@@ -105,6 +105,7 @@
 				this.exportMode = false;
 			} else if (this.curSet) {
 				this.curSet = null;
+				this.curTeam.team = Storage.packTeam(this.curSetList);
 				Storage.saveTeam(this.curTeam);
 			} else if (this.curTeam) {
 				this.clearCachedUserSetsIfNecessary(this.curTeam.format);
