@@ -400,48 +400,15 @@ if (!window.BattleFormats) window.BattleFormats = {};
 class PSTeams extends PSStreamModel<'team' | 'format'> {
 	/** false if it uses the ladder in the website */
 	usesLocalLadder = false;
-	private localChanges = false;
-	private parentSyncCounter = 0;
-	private pendingParentSyncId: string | null = null;
-	private pendingParentPackedTeams = '';
-	private parentSyncTimer: ReturnType<typeof setTimeout> | null = null;
-	private parentSyncRetryDelay = 500;
 	list: Team[] = [];
 	byKey: { [key: string]: Team | undefined } = {};
 	deletedTeams: [Team, number][] = [];
 	uploading: Team | null = null;
 	constructor() {
 		super();
-		window.addEventListener('message', event => {
-			if (event.source !== window.parent) return;
-			const data = event.data;
-			if (!data || typeof data !== 'object') return;
-			if (data.type === 'pslab-showdown-teams-ack') {
-				if (data.syncId !== this.pendingParentSyncId) return;
-				if (this.parentSyncTimer !== null) clearTimeout(this.parentSyncTimer);
-				this.parentSyncTimer = null;
-				this.pendingParentSyncId = null;
-				this.parentSyncRetryDelay = 500;
-				return;
-			}
-			if (data.type !== 'pslab-showdown-teams-response' || typeof data.packedTeams !== 'string') return;
-			if (data.authenticated === false) {
-				this.localChanges = false;
-				if (this.parentSyncTimer !== null) clearTimeout(this.parentSyncTimer);
-				this.parentSyncTimer = null;
-				this.pendingParentSyncId = null;
-				this.unpackAll('');
-				return;
-			}
-			if (this.localChanges) return;
-			this.unpackAll(data.packedTeams);
-		});
 		try {
 			this.unpackAll(localStorage.getItem('showdown_teams'));
 		} catch {}
-		if (window.parent !== window) {
-			window.parent.postMessage({ type: 'pslab-showdown-teams-request' }, '*');
-		}
 	}
 	teambuilderFormat(format: string): ID {
 		const ruleSepIndex = format.indexOf('@@@');
@@ -524,35 +491,10 @@ class PSTeams extends PSStreamModel<'team' | 'format'> {
 		)).join('\n');
 	}
 	save() {
-		const packedTeams = this.packAll(this.list);
 		try {
-			localStorage.setItem('showdown_teams', packedTeams);
+			localStorage.setItem('showdown_teams', this.packAll(this.list));
 		} catch {}
-		this.saveTeamsToParent(packedTeams);
 		this.update('team');
-	}
-	saveTeamsToParent(packedTeams: string) {
-		this.localChanges = true;
-		if (window.parent === window) return;
-		if (this.parentSyncTimer !== null) clearTimeout(this.parentSyncTimer);
-		this.pendingParentSyncId = `${Date.now()}-${++this.parentSyncCounter}`;
-		this.pendingParentPackedTeams = packedTeams;
-		this.parentSyncRetryDelay = 500;
-		this.sendPendingTeamsToParent();
-	}
-	sendPendingTeamsToParent() {
-		const syncId = this.pendingParentSyncId;
-		if (!syncId || window.parent === window) return;
-		window.parent.postMessage({
-			type: 'pslab-showdown-teams-update',
-			packedTeams: this.pendingParentPackedTeams,
-			syncId,
-		}, '*');
-		this.parentSyncTimer = setTimeout(() => {
-			if (this.pendingParentSyncId !== syncId) return;
-			this.parentSyncRetryDelay = Math.min(this.parentSyncRetryDelay * 2, 30000);
-			this.sendPendingTeamsToParent();
-		}, this.parentSyncRetryDelay);
 	}
 	unpackLine(line: string): Team | null {
 		const pipeIndex = line.indexOf('|');

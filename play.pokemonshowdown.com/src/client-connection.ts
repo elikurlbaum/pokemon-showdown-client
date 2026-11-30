@@ -376,7 +376,6 @@ export class PSStorage {
 			PS.teams.save = function () {
 				const packedTeams = PS.teams.packAll(PS.teams.list);
 				PSStorage.postCrossOriginMessage('T' + packedTeams);
-				PS.teams.saveTeamsToParent(packedTeams);
 
 				// in Safari, cross-origin local storage is apparently treated as session
 				// storage, so mirror the storage in the current origin just in case
