@@ -21,6 +21,9 @@ html {
 	background-size: 100% auto;
 	padding-bottom: 30vw;
 }
+#ad-div, #ad-div2, .main-spacer {
+	display: none !important;
+}
 
 header {
 	margin: 0;
