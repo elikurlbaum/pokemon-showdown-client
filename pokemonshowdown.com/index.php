@@ -9,8 +9,6 @@
 
 <?php
 include_once __DIR__ . '/../config/config.inc.php';
-include_once __DIR__ . '/../config/ads-landing.inc.php';
-@insertAtHead();
 ?>
 
 <style>
@@ -96,8 +94,6 @@ include_once __DIR__ . '/../config/ads-landing.inc.php';
 	</header>
 
 	<div class="main">
-		<div class="main-spacer"><?php @insertAboveIntro(); ?></div>
-
 		<section class="section" style="max-width: 850px">
 			<div class="left">
 				<!--div class="screenshot"><img src="/images/screenshot-desktop.png" alt="" width="549" height="288" style="border:1px solid #AAAAAA;box-shadow: 3px 3px 3px rgba(0,0,0,.2);image-rendering: -moz-auto;" /></div-->
@@ -249,8 +245,6 @@ if (BrowserDetect.OS === 'Mac') {
 			</div>
 
 			<div class="under-main" style="clear:both;padding-top:1px">
-
-				<div class="main-spacer"><?php @insertBelowIntro(); ?></div>
 				<div style="clear:both;padding-top:1px"></div>
 			</div>
 		</section>
@@ -360,9 +354,6 @@ foreach ($latestNewsCache as $topic_id) {
 	</section>
 <?php
 	if (++$count >= 2) break;
-	if ($count === 1) {
-		@insertBetweenNews();
-	}
 }
 
 ?>
@@ -378,5 +369,3 @@ foreach ($latestNewsCache as $topic_id) {
 		<small><a href="/rules">Rules</a> | <a href="/credits">Credits</a> | <a href="/privacy">Privacy</a> | <a href="/contact">Contact</a></small>
 	</p>
 </footer>
-
-<?php @insertAtEnd(); ?>

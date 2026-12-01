@@ -140,15 +140,6 @@ h1:first-child {
 .right {
 	margin-left: 590px;
 }
-.main-spacer {
-	/* height:93px; */
-	height: 93px;
-	margin: 0;
-}
-#ad-div, #ad-div2 {
-	height: 93px;
-}
-
 @media (max-width:880px) {
 	.left iframe {
 		width: 275px;
